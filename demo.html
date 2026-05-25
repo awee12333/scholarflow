@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScholarFlow — GameFi Scholarship Intelligence</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0a1628;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        .header {
+            background: linear-gradient(135deg, #0f1f3d 0%, #0a1628 100%);
+            border-bottom: 1px solid #1e3a5f;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #14b8a6;
+        }
+        .logo span { color: #e2e8f0; }
+        .badge {
+            background: #14b8a6;
+            color: #0a1628;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 2rem; }
+        .hero {
+            text-align: center;
+            padding: 2rem 0 3rem;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #14b8a6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p { color: #94a3b8; font-size: 1.1rem; }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .kpi-card {
+            background: #111d35;
+            border: 1px solid #1e3a5f;
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            text-align: center;
+        }
+        .kpi-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #14b8a6;
+        }
+        .kpi-card .label {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #14b8a6;
+            border-left: 3px solid #14b8a6;
+            padding-left: 0.75rem;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+        .card {
+            background: #111d35;
+            border: 1px solid #1e3a5f;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+        }
+        .pipeline-stages {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+        .stage {
+            background: #111d35;
+            border: 1px solid #1e3a5f;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            text-align: center;
+            min-width: 150px;
+        }
+        .stage.active { border-color: #14b8a6; box-shadow: 0 0 12px rgba(20, 184, 166, 0.2); }
+        .stage .name { font-size: 0.8rem; font-weight: 600; color: #14b8a6; }
+        .stage .model { font-size: 0.7rem; color: #64748b; }
+        .arrow { color: #14b8a6; font-size: 1.2rem; }
+        .parallel-box {
+            border: 1px dashed #14b8a6;
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+        .parallel-label {
+            font-size: 0.6rem;
+            color: #14b8a6;
+            text-align: center;
+            margin-bottom: 0.25rem;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #1e3a5f; }
+        th { color: #64748b; font-size: 0.8rem; text-transform: uppercase; }
+        td { font-size: 0.9rem; }
+        .score-bar {
+            background: #1e3a5f;
+            border-radius: 0.25rem;
+            height: 8px;
+            width: 100%;
+            position: relative;
+        }
+        .score-bar .fill {
+            background: linear-gradient(90deg, #14b8a6, #06b6d4);
+            height: 100%;
+            border-radius: 0.25rem;
+        }
+        .risk-high { color: #ef4444; }
+        .risk-medium { color: #f59e0b; }
+        .risk-low { color: #22c55e; }
+        .tier-gold { color: #fbbf24; }
+        .tier-silver { color: #94a3b8; }
+        .tier-bronze { color: #d97706; }
+        .alert-item {
+            background: #1a1025;
+            border: 1px solid #3b1d5e;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+        }
+        .alert-item.high { border-color: #ef4444; background: #1a0f0f; }
+        .alert-item.medium { border-color: #f59e0b; background: #1a1505; }
+        .token-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+        .token-bar .agent-name { width: 160px; font-size: 0.85rem; }
+        .token-bar .bar-container { flex: 1; background: #1e3a5f; height: 20px; border-radius: 0.25rem; }
+        .token-bar .bar-fill { height: 100%; background: #14b8a6; border-radius: 0.25rem; display: flex; align-items: center; padding-left: 0.5rem; font-size: 0.7rem; }
+        .recommendations { list-style: none; }
+        .recommendations li {
+            padding: 0.75rem;
+            border-left: 3px solid #14b8a6;
+            margin-bottom: 0.5rem;
+            background: #0f1a2e;
+            border-radius: 0 0.25rem 0.25rem 0;
+            font-size: 0.9rem;
+        }
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: #475569;
+            font-size: 0.8rem;
+            border-top: 1px solid #1e3a5f;
+            margin-top: 2rem;
+        }
+        .status-active { color: #22c55e; }
+        .status-probation { color: #f59e0b; }
+        .status-flagged { color: #ef4444; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">Scholar<span>Flow</span></div>
+        <div style="display:flex;gap:0.75rem;align-items:center;">
+            <span class="badge">MiMo Powered</span>
+            <span class="badge" style="background:#06b6d4;">5 Agents</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Scholarship Intelligence Platform</h1>
+            <p>Multi-agent AI pipeline for GameFi guild scholarship management</p>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="value">5</div>
+                <div class="label">Active Scholars</div>
+            </div>
+            <div class="kpi-card">
+                <div class="value">$1,817</div>
+                <div class="label">Total Payouts (Apr)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="value">68.4</div>
+                <div class="label">Avg Performance</div>
+            </div>
+            <div class="kpi-card">
+                <div class="value">2</div>
+                <div class="label">Fraud Alerts</div>
+            </div>
+            <div class="kpi-card">
+                <div class="value">9,480</div>
+                <div class="label">Tokens Used</div>
+            </div>
+        </div>
+
+        <!-- Pipeline Visualization -->
+        <h2 class="section-title">Agent Pipeline</h2>
+        <div class="pipeline-stages">
+            <div class="stage active">
+                <div class="name">Scholar Tracker</div>
+                <div class="model">deterministic</div>
+            </div>
+            <div class="arrow">→</div>
+            <div class="parallel-box">
+                <div>
+                    <div class="parallel-label">⚡ PARALLEL</div>
+                    <div class="stage active">
+                        <div class="name">Performance Scorer</div>
+                        <div class="model">mimo-v2.5</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="parallel-label">⚡ PARALLEL</div>
+                    <div class="stage active">
+                        <div class="name">Payout Calculator</div>
+                        <div class="model">mimo-v2.5</div>
+                    </div>
+                </div>
+            </div>
+            <div class="arrow">→</div>
+            <div class="stage active">
+                <div class="name">Fraud Detector</div>
+                <div class="model">mimo-v2.5pro</div>
+            </div>
+            <div class="arrow">→</div>
+            <div class="stage active">
+                <div class="name">Ops Reporter</div>
+                <div class="model">mimo-v2.5</div>
+            </div>
+        </div>
+
+        <!-- Performance & Payouts -->
+        <div class="grid-2">
+            <div class="card">
+                <h3 class="section-title">Performance Scores</h3>
+                <table>
+                    <thead>
+                        <tr><th>Scholar</th><th>Score</th><th>Tier</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>GuildWarriorX</td>
+                            <td>
+                                <div style="display:flex;align-items:center;gap:0.5rem;">
+                                    <div class="score-bar"><div class="fill" style="width:83.9%"></div></div>
+                                    <span>83.9</span>
+                                </div>
+                            </td>
+                            <td class="tier-gold">🥇 Gold</td>
+                        </tr>
+                        <tr>
+                            <td>DragonSlayer99</td>
+                            <td>
+                                <div style="display:flex;align-items:center;gap:0.5rem;">
+                                    <div class="score-bar"><div class="fill" style="width:77.9%"></div></div>
+                                    <span>77.9</span>
+                                </div>
+                            </td>
+                            <td class="tier-gold">🥇 Gold</td>
+                        </tr>
+                        <tr>
+                            <td>PhantomFarmer</td>
+                            <td>
+                                <div style="display:flex;align-items:center;gap:0.5rem;">
+                                    <div class="score-bar"><div class="fill" style="width:72.2%"></div></div>
+                                    <span>72.2</span>
+                                </div>
+                            </td>
+                            <td class="tier-silver">🥈 Silver</td>
+                        </tr>
+                        <tr>
+                            <td>AxieMaster42</td>
+                            <td>
+                                <div style="display:flex;align-items:center;gap:0.5rem;">
+                                    <div class="score-bar"><div class="fill" style="width:62.7%"></div></div>
+                                    <span>62.7</span>
+                                </div>
+                            </td>
+                            <td class="tier-silver">🥈 Silver</td>
+                        </tr>
+                        <tr>
+                            <td>CryptoNinja7</td>
+                            <td>
+                                <div style="display:flex;align-items:center;gap:0.5rem;">
+                                    <div class="score-bar"><div class="fill" style="width:45.4%"></div></div>
+                                    <span>45.4</span>
+                                </div>
+                            </td>
+                            <td class="tier-bronze">🥉 Bronze</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3 class="section-title">Payout Recommendations</h3>
+                <table>
+                    <thead>
+                        <tr><th>Scholar</th><th>Earned</th><th>Payout</th><th>Bonus</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>PhantomFarmer</td><td>$560.00</td><td>$364.00</td><td>✅</td></tr>
+                        <tr><td>GuildWarriorX</td><td>$420.00</td><td>$273.00</td><td>✅</td></tr>
+                        <tr><td>DragonSlayer99</td><td>$385.00</td><td>$250.25</td><td>✅</td></tr>
+                        <tr><td>AxieMaster42</td><td>$290.00</td><td>$174.00</td><td>—</td></tr>
+                        <tr><td>CryptoNinja7</td><td>$162.00</td><td>$97.20</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Fraud Alerts & Token Usage -->
+        <div class="grid-2">
+            <div class="card">
+                <h3 class="section-title">🚨 Fraud Alerts</h3>
+                <div class="alert-item high">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;">
+                        <strong>PhantomFarmer</strong>
+                        <span class="risk-high">Risk: 0.95</span>
+                    </div>
+                    <div style="font-size:0.85rem;color:#94a3b8;">
+                        ⚠️ Excessive daily hours: 7.8h (max 6h)<br>
+                        ⚠️ High win rate with low consistency — possible account sharing<br>
+                        ⚠️ Earnings spike: $105 → $560 (5.3x increase)<br>
+                        <strong style="color:#ef4444;">→ Suspend and investigate</strong>
+                    </div>
+                </div>
+                <div class="alert-item medium">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;">
+                        <strong>CryptoNinja7</strong>
+                        <span class="risk-medium">Risk: 0.15</span>
+                    </div>
+                    <div style="font-size:0.85rem;color:#94a3b8;">
+                        ⚠️ Unusually high games/hour ratio<br>
+                        <strong style="color:#22c55e;">→ Low risk — continue monitoring</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="section-title">🤖 Token Usage</h3>
+                <div class="token-bar">
+                    <div class="agent-name">Fraud Detector</div>
+                    <div class="bar-container"><div class="bar-fill" style="width:67%;">3,200</div></div>
+                </div>
+                <div class="token-bar">
+                    <div class="agent-name">Performance Scorer</div>
+                    <div class="bar-container"><div class="bar-fill" style="width:51%;">2,450</div></div>
+                </div>
+                <div class="token-bar">
+                    <div class="agent-name">Payout Calculator</div>
+                    <div class="bar-container"><div class="bar-fill" style="width:41%;">1,980</div></div>
+                </div>
+                <div class="token-bar">
+                    <div class="agent-name">Ops Reporter</div>
+                    <div class="bar-container"><div class="bar-fill" style="width:39%;">1,850</div></div>
+                </div>
+                <div class="token-bar">
+                    <div class="agent-name">Scholar Tracker</div>
+                    <div class="bar-container"><div class="bar-fill" style="width:2%;">0</div></div>
+                </div>
+                <div style="text-align:right;margin-top:1rem;color:#14b8a6;font-weight:600;">
+                    Total: 9,480 tokens | Est. daily: ~8M tokens
+                </div>
+            </div>
+        </div>
+
+        <!-- Ops Report -->
+        <div class="card" style="margin-bottom:2rem;">
+            <h3 class="section-title">📋 Ops Report — Recommendations</h3>
+            <p style="color:#94a3b8;margin-bottom:1rem;font-size:0.9rem;">
+                ScholarFlow Ops Report — 5 scholars tracked, 3 active, 2 requiring attention. Average performance: 68.4/100. Fraud alerts: 2 (1 high-risk).
+            </p>
+            <ul class="recommendations">
+                <li>🚨 URGENT: 1 scholar(s) flagged for fraud — immediate review required.</li>
+                <li>📈 Guild performance is healthy. Consider expanding scholarship slots.</li>
+                <li>💰 Total payout pool: $1,817.00. Recommend maintaining current split ratios.</li>
+                <li>🏆 Top performer GuildWarriorX eligible for tier promotion and bonus allocation.</li>
+            </ul>
+        </div>
+
+        <!-- Scholar Table -->
+        <div class="card">
+            <h3 class="section-title">Scholar Roster</h3>
+            <table>
+                <thead>
+                    <tr><th>Name</th><th>Wallet</th><th>Region</th><th>Tier</th><th>Status</th><th>Joined</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>DragonSlayer99</td><td style="font-family:monospace;font-size:0.75rem;">0x1a2b...ef01</td>
+                        <td>SEA</td><td class="tier-gold">Gold</td><td class="status-active">Active</td><td>2025-11-15</td>
+                    </tr>
+                    <tr>
+                        <td>AxieMaster42</td><td style="font-family:monospace;font-size:0.75rem;">0x2b3c...0102</td>
+                        <td>LATAM</td><td class="tier-silver">Silver</td><td class="status-active">Active</td><td>2025-12-01</td>
+                    </tr>
+                    <tr>
+                        <td>CryptoNinja7</td><td style="font-family:monospace;font-size:0.75rem;">0x3c4d...0203</td>
+                        <td>SEA</td><td class="tier-bronze">Bronze</td><td class="status-probation">Probation</td><td>2026-01-10</td>
+                    </tr>
+                    <tr>
+                        <td>GuildWarriorX</td><td style="font-family:monospace;font-size:0.75rem;">0x4d5e...0304</td>
+                        <td>EU</td><td class="tier-gold">Gold</td><td class="status-active">Active</td><td>2026-02-20</td>
+                    </tr>
+                    <tr>
+                        <td>PhantomFarmer</td><td style="font-family:monospace;font-size:0.75rem;">0x5e6f...0405</td>
+                        <td>SEA</td><td class="tier-silver">Silver</td><td class="status-flagged">Flagged</td><td>2026-03-05</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="footer">
+        ScholarFlow v1.0.0 — Powered by MiMo API (mimo-v2.5, mimo-v2.5pro) — Multi-Agent GameFi Intelligence<br>
+        Built for Nous Research MiMo Grant Program
+    </div>
+</body>
+</html>

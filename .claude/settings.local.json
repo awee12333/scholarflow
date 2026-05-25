@@ -1,0 +1,10 @@
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://72.11.147.114:20128/v1",
+    "ANTHROPIC_AUTH_TOKEN": "sk-332...ad9c",
+    "ANTHROPIC_API_KEY": "",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "kr/claude-opus-4.7",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "kr/claude-opus-4.6",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "kr/claude-sonnet-4.5"
+  }
+}

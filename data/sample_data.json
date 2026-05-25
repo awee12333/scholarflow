@@ -1,0 +1,80 @@
+{
+  "scholars": [
+    {
+      "id": "scholar_001",
+      "name": "DragonSlayer99",
+      "wallet": "0x1a2b3c4d5e6f7890abcdef1234567890abcdef01",
+      "joined": "2025-11-15",
+      "region": "SEA",
+      "tier": "gold",
+      "status": "active"
+    },
+    {
+      "id": "scholar_002",
+      "name": "AxieMaster42",
+      "wallet": "0x2b3c4d5e6f7890abcdef1234567890abcdef0102",
+      "joined": "2025-12-01",
+      "region": "LATAM",
+      "tier": "silver",
+      "status": "active"
+    },
+    {
+      "id": "scholar_003",
+      "name": "CryptoNinja7",
+      "wallet": "0x3c4d5e6f7890abcdef1234567890abcdef010203",
+      "joined": "2026-01-10",
+      "region": "SEA",
+      "tier": "bronze",
+      "status": "probation"
+    },
+    {
+      "id": "scholar_004",
+      "name": "GuildWarriorX",
+      "wallet": "0x4d5e6f7890abcdef1234567890abcdef01020304",
+      "joined": "2026-02-20",
+      "region": "EU",
+      "tier": "gold",
+      "status": "active"
+    },
+    {
+      "id": "scholar_005",
+      "name": "PhantomFarmer",
+      "wallet": "0x5e6f7890abcdef1234567890abcdef0102030405",
+      "joined": "2026-03-05",
+      "region": "SEA",
+      "tier": "silver",
+      "status": "flagged"
+    }
+  ],
+  "earnings": [
+    {"scholar_id": "scholar_001", "period": "2026-04", "slp_earned": 4200, "axs_earned": 12.5, "usd_value": 385.00, "games_played": 145},
+    {"scholar_id": "scholar_001", "period": "2026-03", "slp_earned": 3800, "axs_earned": 11.0, "usd_value": 348.00, "games_played": 132},
+    {"scholar_id": "scholar_002", "period": "2026-04", "slp_earned": 3100, "axs_earned": 9.2, "usd_value": 290.00, "games_played": 118},
+    {"scholar_id": "scholar_002", "period": "2026-03", "slp_earned": 2900, "axs_earned": 8.5, "usd_value": 265.00, "games_played": 105},
+    {"scholar_id": "scholar_003", "period": "2026-04", "slp_earned": 1800, "axs_earned": 5.1, "usd_value": 162.00, "games_played": 67},
+    {"scholar_id": "scholar_003", "period": "2026-03", "slp_earned": 2200, "axs_earned": 6.0, "usd_value": 195.00, "games_played": 82},
+    {"scholar_id": "scholar_004", "period": "2026-04", "slp_earned": 4500, "axs_earned": 13.8, "usd_value": 420.00, "games_played": 160},
+    {"scholar_id": "scholar_004", "period": "2026-03", "slp_earned": 4100, "axs_earned": 12.2, "usd_value": 380.00, "games_played": 148},
+    {"scholar_id": "scholar_005", "period": "2026-04", "slp_earned": 5800, "axs_earned": 18.5, "usd_value": 560.00, "games_played": 210},
+    {"scholar_id": "scholar_005", "period": "2026-03", "slp_earned": 1200, "axs_earned": 3.2, "usd_value": 105.00, "games_played": 45}
+  ],
+  "performance": [
+    {"scholar_id": "scholar_001", "win_rate": 0.68, "avg_mmr": 1850, "daily_hours": 4.2, "quest_completion": 0.92, "consistency_score": 0.88},
+    {"scholar_id": "scholar_002", "win_rate": 0.55, "avg_mmr": 1520, "daily_hours": 3.5, "quest_completion": 0.78, "consistency_score": 0.82},
+    {"scholar_id": "scholar_003", "win_rate": 0.42, "avg_mmr": 1180, "daily_hours": 2.1, "quest_completion": 0.55, "consistency_score": 0.60},
+    {"scholar_id": "scholar_004", "win_rate": 0.72, "avg_mmr": 2010, "daily_hours": 5.0, "quest_completion": 0.95, "consistency_score": 0.91},
+    {"scholar_id": "scholar_005", "win_rate": 0.81, "avg_mmr": 2200, "daily_hours": 7.8, "quest_completion": 0.99, "consistency_score": 0.35}
+  ],
+  "guild_config": {
+    "name": "Phantom Guild",
+    "split_ratio": {"guild": 0.30, "scholar": 0.60, "manager": 0.10},
+    "min_games_per_day": 5,
+    "max_hours_per_day": 6,
+    "fraud_threshold": 0.7,
+    "performance_tiers": {
+      "gold": {"min_win_rate": 0.60, "min_mmr": 1700},
+      "silver": {"min_win_rate": 0.45, "min_mmr": 1300},
+      "bronze": {"min_win_rate": 0.30, "min_mmr": 900}
+    }
+  }
+}
